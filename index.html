@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Pomodoro</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body data-phase="focus" data-status="idle">
+  <noscript><p class="noscript">This timer needs JavaScript enabled.</p></noscript>
+  <main class="app">
+    <header class="app-header">
+      <h1>Pomodoro</h1>
+      <button id="settings-toggle" type="button" class="btn btn-secondary btn-small"
+              aria-expanded="false" aria-controls="settings-panel">Settings</button>
+    </header>
+
+    <section class="timer" aria-label="Timer">
+      <p class="phase-row">
+        <span id="phase-label" class="phase">Focus</span>
+        <span id="paused-flag" class="paused-flag" hidden>Paused</span>
+      </p>
+      <p id="round-indicator" class="round">Round 1 of 4</p>
+      <div id="countdown" class="countdown" role="timer" aria-label="Time remaining">25:00</div>
+
+      <div class="controls">
+        <button id="start-pause" type="button" class="btn btn-primary">Start</button>
+        <button id="reset" type="button" class="btn btn-secondary" disabled>Reset</button>
+        <button id="skip" type="button" class="btn btn-secondary" disabled>Skip</button>
+      </div>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <p id="audio-note" class="note" hidden></p>
+    </section>
+
+    <section id="settings-panel" class="settings" aria-label="Settings" hidden>
+      <p id="storage-warning" class="note" hidden>Settings cannot be saved in this browser, so they will reset when you reload.</p>
+
+      <fieldset class="field">
+        <legend>Preset</legend>
+        <div id="preset-group" class="radio-grid">
+          <label><input type="radio" name="preset" value="classic"> Classic 25/5</label>
+          <label><input type="radio" name="preset" value="short"> Short 15/3</label>
+          <label><input type="radio" name="preset" value="deep"> Deep Work 50/10</label>
+          <label><input type="radio" name="preset" value="ultra"> Ultra 90/20</label>
+          <label><input type="radio" name="preset" value="custom"> Custom</label>
+        </div>
+        <p id="applied-summary" class="summary"></p>
+        <p id="settings-note" class="note" hidden></p>
+      </fieldset>
+
+      <form id="custom-form" class="field" novalidate hidden>
+        <h2 class="field-title">Custom ratio</h2>
+        <div class="field-row">
+          <label for="custom-focus">Focus length (minutes, 1 to 180)</label>
+          <input id="custom-focus" name="focus" type="number" inputmode="numeric" min="1" max="180" step="1"
+                 aria-describedby="custom-focus-error custom-result" aria-invalid="false">
+          <p id="custom-focus-error" class="field-error" hidden></p>
+        </div>
+        <div class="field-row">
+          <label for="custom-ratio">Work to break ratio (5 means 5:1, range 1 to 10)</label>
+          <div class="ratio-input">
+            <input id="custom-ratio" name="ratio" type="number" inputmode="decimal" min="1" max="10" step="0.1"
+                   aria-describedby="custom-ratio-error custom-result" aria-invalid="false">
+            <span aria-hidden="true">: 1</span>
+          </div>
+          <p id="custom-ratio-error" class="field-error" hidden></p>
+        </div>
+        <p id="custom-result" class="summary"></p>
+        <button type="submit" class="btn btn-secondary">Apply custom settings</button>
+      </form>
+
+      <fieldset class="field">
+        <legend>Alarm</legend>
+        <div class="field-row">
+          <label for="sound-select">Sound</label>
+          <div class="inline">
+            <select id="sound-select"></select>
+            <button id="preview" type="button" class="btn btn-secondary btn-small">Preview</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <label for="volume">Volume <output id="volume-output" for="volume">70%</output></label>
+          <input id="volume" type="range" min="0" max="100" step="1" value="70">
+        </div>
+        <label class="check"><input id="mute" type="checkbox"> Mute alarm</label>
+      </fieldset>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "pomodoro-reminder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static, dependency-free Pomodoro timer with presets, custom ratio, and custom alarm sound.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
