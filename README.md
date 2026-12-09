@@ -1,4 +1,4 @@
-# Pomodoro Reminder App
+# Pomodoro App
 
 ## Quick start
 
