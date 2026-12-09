@@ -4,7 +4,7 @@
 
 ## 1. Project Overview
 
-**Name:** Pomodoro Reminder App (**TODO:** confirm the final project name)
+**Name:** Pomodoro App
 
 **Purpose:** A simple Pomodoro timer in the browser that reminds you when to focus and when to rest. You can pick a preset or define your own work-to-break ratio, and choose the alarm sound. It runs entirely client-side: no accounts, no server, no network requests, no API keys.
 
