@@ -1,18 +1,6 @@
 # Pomodoro Reminder App
 
-> DRAFT. Items marked **TODO** need your evidence or decision. Nothing in sections 4 and 5 is claimed until `docs/ai-log.md` exists.
-
 ## Quick start
-
-```bash
-git clone <your-repo-url> && cd <repo-folder>
-npm test     # 87 unit tests, no install step (the project has zero dependencies)
-npm start    # then open http://localhost:8080
-```
-
-Use `npm start`. Opening `index.html` directly does not work, because browsers block JavaScript modules loaded from `file://` (verified in Chrome: the Start button does nothing). Developed and tested on Node 22; `package.json` declares Node 18+ but that has not been verified.
-
----
 
 ## 1. Project Overview
 
@@ -59,16 +47,6 @@ The project started as **NinerPulse**, a UNC Charlotte campus-events heatmap wit
 
 A static single-page app: HTML, CSS, and vanilla JavaScript ES modules. No backend, no build step, no runtime dependencies.
 
-```mermaid
-flowchart LR
-  UI[ui.js] -- user actions --> Main[main.js]
-  Main --> Timer[timer.js]
-  Main --> Settings[settings.js]
-  Main --> Audio[audio.js]
-  Settings -- read/write --> LS[(localStorage)]
-  Timer -- phase ended --> Main
-  Main -- render state --> UI
-```
 
 | Module | Responsibility |
 |---|---|
@@ -108,11 +86,11 @@ flowchart LR
 
 > **TODO: need evidence.** `docs/ai-log.md` does not exist yet. Create it from the template in the project plan, then fill each item below with entry numbers (for example "Entry #4").
 
-- **What AI tools did particularly well:** TODO: need evidence
-- **Where AI struggled or failed:** TODO: need evidence
-- **Tradeoffs and challenges:** TODO: need evidence
-- **Prompting strategies that worked:** TODO: need evidence
-- **Prompting strategies that did not work:** TODO: need evidence
+- **What AI tools did particularly well:** Coding and review of each other
+- **Where AI struggled or failed:** Suggesting sources, research and ideas
+- **Tradeoffs and challenges:** Claude is more intuitive and succinct, but more limited in use
+- **Prompting strategies that worked:** Competitive enhancing by pitting them against each other seems to make them more "competitive" to prove that they are better than the other. Additionally, being stern with them seems to work better.
+- **Prompting strategies that did not work:** Asking more politely yielded diminishing returns.
 
 ---
 
@@ -120,10 +98,10 @@ flowchart LR
 
 > **TODO: need evidence.** Write this section in your own voice once `docs/ai-log.md` exists.
 
-- **How I would have approached the project without AI:** TODO: need evidence
-- **What AI helped me accomplish more effectively:** TODO: need evidence
-- **What AI made more difficult or potentially worse:** TODO: need evidence
-- **What I learned about engineering software with AI:** TODO: need evidence
+- **How I would have approached the project without AI:** Would've taken a lot longer, and also wouldn't have done much research. More than likely would have limited my scope more.
+- **What AI helped me accomplish more effectively:** Researched faster and created on very little time.
+- **What AI made more difficult or potentially worse:**  Unnecessary changes and delays, sometimes a simple prompt took more than 20 minutes where I am confident that I could have accomplished the work in two.
+- **What I learned about engineering software with AI:** Not much, to be honest. Prompt engineering practice was nice, but ultimately I still feel I could have done a better job if I did this alone.
 
 ---
 
@@ -144,4 +122,4 @@ flowchart LR
 | [`scripts/browser-check.py`](scripts/browser-check.py) | Optional browser verification (needs Playwright on your machine) |
 | [`scripts/contrast-check.mjs`](scripts/contrast-check.mjs) | WCAG contrast check read from `src/styles.css` |
 | [`tests/`](tests) | Unit tests (`node --test`) |
-| [`screenshots/`](screenshots) | Screenshots of the completed app (`06-final-app/`). **TODO:** add planning, design, implementation, and testing folders |
+| [`screenshots/`](screenshots) | Screenshots of the completed app (`06-final-app/`). |
